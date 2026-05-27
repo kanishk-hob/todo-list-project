@@ -1,71 +1,59 @@
-import Project from "./project.js";
+import Project from './project.js';
 
 class Controlflow {
-    
-    constructor(){
-        this.projects=[];
-        
-        //loading Previously Stored State
-        this.loadProjects();
+  constructor() {
+    this.projects = [];
 
-        if(this.projects.length===0){
+    //loading Previously Stored State
+    this.loadProjects();
 
-            const defaultProject = new Project("Default Project");
-            this.projects.push(defaultProject);
-
-        }
-        
-
+    if (this.projects.length === 0) {
+      const defaultProject = new Project('Default Project');
+      this.projects.push(defaultProject);
     }
+  }
 
-    addProject(name){
-        const newProject=new Project(name);
-        this.projects.push(newProject);
+  addProject(name) {
+    const newProject = new Project(name);
+    this.projects.push(newProject);
+  }
+
+  removeProject(index) {
+    //adding condition to make sure default project is always available
+
+    if (index > 0) {
+      this.projects.splice(index, 1);
     }
-  
-    removeProject(index){
-        //adding condition to make sure default project is always available
+  }
 
-        if(index>0){
-            this.projects.splice(index,1);
-        }
-    }
+  getProject(index) {
+    return this.projects[index];
+  }
 
-    getProject(index){
-        return this.projects[index];
-    }
+  getProjects() {
+    return this.projects;
+  }
 
-    getProjects(){
-        return this.projects;
-    }
+  //State Saving Function for working with web Storage API
+  saveProjects() {
+    localStorage.setItem('projects', JSON.stringify(this.projects));
+  }
 
-    //State Saving Function for working with web Storage API
-    saveProjects(){
-        
-        localStorage.setItem(
-            "projects", 
-             JSON.stringify(this.projects)
-        );
-    }
+  //loading Storage
+  loadProjects() {
+    const data = localStorage.getItem('projects');
+    if (!data) return;
 
+    const parsedData = JSON.parse(data);
 
-    //loading Storage
-    loadProjects(){
+    this.projects = [];
 
-        const data=localStorage.getItem("projects");
-        if(!data)return;
+    parsedData.forEach((projectData) => {
+      const project = new Project(projectData.name);
 
-        const parsedData = JSON.parse(data);
+      this.projects.push(project);
 
-        this.projects=[];
-
-        parsedData.forEach(projectData => {
-
-            const project = new Project(projectData.name);
-
-            this.projects.push(project);
-
-           /* projectData.forEach(todoData=>{
+      /* projectData.forEach(todoData=>{
                 project.addTodo(
                     todoData.title,
                     todoData.description,
@@ -74,13 +62,8 @@ class Controlflow {
 
                 );
             });*/
-            
-        });
-
-
-    }
-
-    
-};
+    });
+  }
+}
 
 export default Controlflow;

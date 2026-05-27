@@ -1,64 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo App</title>
-</head>
-<link rel="stylesheet" href="./style.css">
-<body>
-
+  </head>
+  <link rel="stylesheet" href="./style.css" />
+  <body>
     <div id="container">
+      <div id="home-page">
+        <div id="add-project">
+          <input
+            type="text"
+            id="add-project-input"
+            placeholder="Enter Project Name"
+          />
 
-        
-
-        <div id="home-page">
-            <div id="add-project">
-                <input
-                   type="text"
-                   id="add-project-input"
-                  placeholder="Enter Project Name">
-                  
-                <button id="add-project-btn">Add Project</button>  
-            </div>
-            <div id="project-list" ></div>
+          <button id="add-project-btn">Add Project</button>
         </div>
-        <div id="todos"></div>
-        <div id="project-page" class="hidden"></div>
-        <div id="todo-creation">
-            <form id="todo-form">
-                <input 
-                   type="text"
-                   id="todo-title"
-                   placeholder="Todo Title"
-                >
-                <textarea
-                    id="todo-description">
-                Description Box</textarea>
-                
-                <div id="date-div">
-                    Enter Due Date
-                    <input
-                    type="date"
-                    id="todo-date"
-                    placeholder="Enter Due date" >
-                </div>
-                
+        <div id="project-list"></div>
+      </div>
+      <div id="todos"></div>
+      <div id="project-page" class="hidden"></div>
+      <div id="todo-creation">
+        <form id="todo-form">
+          <input type="text" id="todo-title" placeholder="Todo Title" />
+          <textarea id="todo-description">
+                Description Box</textarea
+          >
 
-                <select id="todo-priority" placeholder="Priority">
-                    <option disabled selected>Select Priority</option>
-                    <option value="low">LOW</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                </select>
+          <div id="date-div">
+            Enter Due Date
+            <input type="date" id="todo-date" placeholder="Enter Due date" />
+          </div>
 
-                <button type="submit">
-                    Add Todo
-                </button>
-            </form>
-        </div>
-        
+          <select id="todo-priority" placeholder="Priority">
+            <option disabled selected>Select Priority</option>
+            <option value="low">LOW</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+
+          <button type="submit">Add Todo</button>
+        </form>
+      </div>
     </div>
-
-</body>
+  </body>
 </html>
